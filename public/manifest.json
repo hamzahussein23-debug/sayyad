@@ -1,0 +1,25 @@
+{
+  "name": "صياد - Sayyad",
+  "short_name": "صياد",
+  "description": "تطبيق صياد - أحوال الطقس والبحر ونقاط الصيد في السودان",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1E3A",
+  "theme_color": "#0B1E3A",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/fish-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/fish-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

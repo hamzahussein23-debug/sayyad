@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    font-family: 'Cairo', system-ui, sans-serif;
+    background-color: #0d2229;
+    color: #e8f1f2;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* hide any Bolt badge injected at runtime */
+[data-bolt-badge],
+.bolt-badge,
+#bolt-badge {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Leaflet in RTL container fix */
+.leaflet-container {
+  background: #0a1a20;
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+.leaflet-control-zoom,
+.leaflet-control-attribution {
+  direction: ltr;
+}
+.leaflet-control-attribution {
+  background: rgba(13, 34, 41, 0.8) !important;
+  color: #7ba7ad !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #00e676 !important;
+}
+
+/* pulse dot on fishing markers */
+@keyframes sayyad-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.sayyad-ping {
+  animation: sayyad-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes sayyad-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.animate-wave-float {
+  animation: sayyad-wave 3s ease-in-out infinite;
+}
+
+@keyframes sayyad-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: sayyad-fade-up 0.35s ease-out both;
+}

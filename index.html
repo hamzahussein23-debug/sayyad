@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/fish.svg" />
+    <link rel="apple-touch-icon" href="/fish-icon-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0B1E3A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>صياد | SAYYAD</title>
+    <meta name="description" content="تطبيق صياد - أحوال الطقس والبحر ونقاط الصيد في السودان" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // hard-remove any runtime-injected "Made in Bolt" badge or its script
+      (function () {
+        function purge() {
+          document
+            .querySelectorAll(
+              '[data-bolt-badge], .bolt-badge, #bolt-badge, a[href*="bolt.new"][data-bolt], iframe[src*="bolt.new"], div[id*="bolt-badge"]'
+            )
+            .forEach(function (el) {
+              el.remove();
+            });
+          document.querySelectorAll('a, div, span').forEach(function (el) {
+            var t = (el.textContent || '').trim();
+            if (t === 'Made in Bolt' || t === 'Made with Bolt') el.remove();
+          });
+        }
+        new MutationObserver(purge).observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        });
+        document.addEventListener('DOMContentLoaded', purge);
+        window.addEventListener('load', purge);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+<style>
+  [class*="bolt"], [id*="bolt"], [class*="made-in"], [class*="powered"], [class*="upgrade"], [class*="pro-badge"], [class*="advert"], [class*="promo"], [class*="banner"] { display: none !important; visibility: hidden !important; }
+</style>

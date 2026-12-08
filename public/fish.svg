@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0B1E3A"/>
+  <g transform="translate(256,256)">
+    <!-- body -->
+    <path d="M -170 0 C -110 -95, 20 -130, 105 -75 C 135 -55, 158 -25, 170 0 C 158 25, 135 55, 105 75 C 20 130, -110 95, -170 0 Z" fill="#D4AF37"/>
+    <!-- tail -->
+    <path d="M -170 0 L -240 -70 C -225 -25, -225 25, -240 70 Z" fill="#D4AF37"/>
+    <!-- top fin -->
+    <path d="M -80 -88 C -40 -128, 40 -128, 85 -82 C 40 -102, -30 -104, -80 -88 Z" fill="#B8952E"/>
+    <!-- bottom fin -->
+    <path d="M -60 92 C -25 118, 30 118, 68 84 C 25 100, -15 102, -60 92 Z" fill="#B8952E"/>
+    <!-- side fin -->
+    <path d="M 0 15 C 25 45, 65 55, 95 40 C 65 75, 15 75, 0 15 Z" fill="#B8952E"/>
+    <!-- gill line -->
+    <path d="M 70 -55 C 88 -20, 88 20, 70 55" stroke="#0B1E3A" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <!-- eye -->
+    <circle cx="120" cy="-18" r="16" fill="#0B1E3A"/>
+    <circle cx="125" cy="-23" r="5" fill="#fff"/>
+  </g>
+</svg>
