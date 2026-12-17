@@ -180,9 +180,9 @@ export async function fetchForecast(city: City): Promise<WeatherBundle> {
     DailySun | null,
   ];
 
-  const models = [m1, m2, m3].filter((m): m is ModelHourly => !!m && m.time.length > 0);
+  const models = [m1?? m2?? m3].filter((m): m is ModelHourly => !!m && m.time.length > 0);
   if (models.length === 0) throw new Error('all models failed');
-  const degraded = models.length < 3;
+  const degraded = !m1;// models.length < 3;
 
   const baseTimes = models.reduce((a, b) => (b.time.length > a.time.length ? b : a)).time;
   const idxFor = (m: ModelHourly, t: string) => m.time.indexOf(t);
