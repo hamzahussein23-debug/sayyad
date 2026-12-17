@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Sunrise, Sunset, ArrowDown, Cloud, CloudSun, Moon, Sun, Fish } from 'lucide-react';
 import { CITIES } from '@/lib/cities';
 import type { CityId } from '@/lib/cities';
@@ -17,7 +17,72 @@ const WKD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعا
 const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
 const COL_W = 54;
-const LABEL_W = 96;
+const LABEL_W = 96;type TideExtreme = { time: string; height: number; type: 'high' | 'low' };
+
+function isMarineCity(city: CityId): boolean {
+  const c: any = CITIES as any;
+  const entry = Array.isArray(c)
+    ? c.find((x: any) => x?.id === city)
+    : c?.[city];
+  if (entry && typeof entry.marine === 'boolean') return entry.marine;
+  const id = String(city).toLowerCase();
+  return id.includes('port') || id.includes('sudan') || id.includes('bahr');
+}
+
+function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; selIdx: number }) {
+  const [extremes, setExtremes] = useState<TideExtreme[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const marine = isMarineCity(city);
+
+  useEffect(() => {
+    if (!marine) return;
+    let alive = true;
+    setExtremes(null);
+    setFailed(false);
+    fetch('https://sayyad-tides.hamzahussein23.workers.dev/')
+      .then((res) => {
+        if (!res.ok) throw new Error('tide fetch failed');
+        return res.json();
+      })
+      .then((data) => {
+        if (!alive) return;
+        if (!Array.isArray(data?.extremes)) throw new Error('no extremes');
+        setExtremes(data.extremes);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [marine]);
+
+  if (!marine) return null;
+
+  const byHour = new Map<string, TideExtreme>();
+  for (const e of extremes ?? []) byHour.set(e.time.slice(0, 13), e);
+
+  return (
+    <HRow
+      label="المد م"
+      rows={rows}
+      selIdx={selIdx}
+      render={(r: ForecastRow, i: number) => {
+        if (failed) return i === 0 ? <span className="text-[10px]">تعذر</span> : null;
+        if (!extremes) return i === 0 ? <span className="text-[10px]">...</span> : null;
+        const d = new Date(r.time);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}`;
+        const e = byHour.get(key);
+        if (!e) return null;
+        return (
+          <span className="text-[10px] font-bold whitespace-nowrap">
+            {e.type === 'high' ? 'مد' : 'جزر'} {e.height.toFixed(2)}
+          </span>
+        );
+      }}
+    />
+  );
+}
 
 function hourOf(row: ForecastRow): number {
   return new Date(row.time).getHours();
@@ -282,7 +347,8 @@ export default function ScheduleView({
               return null;
             }}
           />
-
+{/* tide row: Port Sudan only */}
+<TideRow city={city} rows={allCols} selIdx={selIdx} />
           {/* row 3: weather icons */}
           <HRow
             label="الطقس"
