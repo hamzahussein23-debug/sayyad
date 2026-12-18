@@ -347,8 +347,8 @@ export default function ScheduleView({
               return null;
             }}
           />
-{/* tide row: Port Sudan only */}
-<TideRow city={city} rows={allCols} selIdx={selIdx} />
+
+
           {/* row 3: weather icons */}
           <HRow
             label="الطقس"
@@ -408,12 +408,12 @@ export default function ScheduleView({
 
           {/* row 8: rain inches */}
           <HRow
-            label="المطر بوصة"
+            label="المطر مم"
             rows={allCols}
             selIdx={selIdx}
             render={(r) => (
               <span className="text-[10px] font-bold text-[#9fc3c9]">
-                {r.precipInches.toFixed(2)}
+                {r.precipitation.toFixed(1)}
               </span>
             )}
           />
@@ -476,7 +476,8 @@ export default function ScheduleView({
                 {r.fishingScore >= 55 && <Fish size={13} className="text-[#38bdf8]" />}
               </span>
             )}
-          />
+          /> 
+
 
           {/* row 12: water temp */}
           <HRow
@@ -488,7 +489,8 @@ export default function ScheduleView({
                 {r.seaSurfaceTemp != null ? `${Math.round(r.seaSurfaceTemp)}°` : '—'}
               </span>
             )}
-          />
+          /> {/* tide row: Port Sudan only */}
+<TideRow city={city} rows={allCols} selIdx={selIdx} />
         </div>
       </div>
 
