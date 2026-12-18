@@ -119,13 +119,23 @@ useEffect(() => {
           iconSize: [26, 26], iconAnchor: [13, 13],
         }),
       }).addTo(myLayerRef.current!)
-        .bindPopup(`${s.name} - ${s.type === 'net' ? 'شبك' : 'سنارة'}`);
+        .bindPopup(`${s.name} - ${s.type === 'net' ? 'شبك' : 'سنارة'}<br><button data-del="${s.id}" style="color:#d32f2f;font-weight:bold">حذف النقطة</button>`);
     });
     clearInterval(t);
   }, 300);
   return () => clearInterval(t);
 }, [spots]);
-
+useEffect(() => {
+  const h = (e: any) => {
+    const id = e.target?.dataset?.del;
+    if (!id) return;
+    if (confirm('حذف النقطة؟')) {
+      setSpots((s: any[]) => s.filter((x: any) => String(x.id) !== id));
+    }
+  };
+  document.addEventListener('click', h);
+  return () => document.removeEventListener('click', h);
+}, []);
 useEffect(() => {
   const t = setInterval(() => {
     const map = mapRef.current;
@@ -341,7 +351,7 @@ function saveSpot() {
             المحيطات
           </button>
         </div>
-<div className="bottom-3 inset-x-0 justify-center z-[1000] flex gap-1">
+<div className="absolute bottom-8 inset-x-0 justify-center z-[1000] flex gap-1">
   <button onClick={() => setMode('net')}
     className={`text-xs font-bold px-3 py-1.5 rounded-full ${mode === 'net' ? 'bg-[#00e676] text-[#08201a]' : 'bg-[#0d2229]/85 text-white'}`}>
     🕸️ شبك
