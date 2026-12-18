@@ -70,13 +70,13 @@ function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; se
       render={(r: ForecastRow, i: number) => {
         if (failed) return i === 0 ? <span className="text-[10px]">تعذر</span> : null;
         if (!extremes) return i === 0 ? <span className="text-[10px]">...</span> : null;
-        const d = new Date(r.time);
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${String(d.getHours()).padStart(2, '0')}`;
-        const e = byHour.get(key);
+        const e = (extremes ?? []).find((x) => Math.abs(new Date(x.time).getTime() - r.time) <= 5400000);
+        
+        
         if (!e) return null;
         return (
           <span className="text-[10px] font-bold whitespace-nowrap">
-            {e.type === 'high' ? 'مد' : 'جزر'} {e.height.toFixed(2)}
+            {e.type === 'high' ? 'مد' : 'جزر'} {e.height.toFixed(2)} {hourLabel12(new Date(e.time).getHours())}
           </span>
         );
       }}
@@ -147,7 +147,7 @@ function HRow({
           key={r.time}
           onClick={onSelect ? () => onSelect(r) : undefined}
           className={`shrink-0 flex items-center justify-center ${
-            i === selIdx ? 'bg-gray-300/25' : ''
+            i === selIdx ? 'bg-green-400/40' : ''
           } ${onSelect ? 'cursor-pointer' : ''}`}
           style={{ width: COL_W }}
         >
@@ -193,7 +193,7 @@ export default function ScheduleView({
 
   // flatten all days into one continuous horizontal timeline
   const allCols = days.flat();
-  const selIdx = selectedTime != null ? allCols.findIndex((r) => r.time === selectedTime) : -1;
+  const selIdx = selectedTime != null ? allCols.findIndex((r) => r.time === allCols.reduce((best, r, i) => Math.abs(r.time - Date.now()) < Math.abs(allCols[best].time - Date.now()) ? i : best, 0);
   const sun = bundle.sun;
 
   // day boundary indices within the flat array (for the day header segments)
