@@ -154,7 +154,7 @@ export default function MapView({ city, onCityChange, forecasts }: Props) {
     );
 
     const attach = (spotIdx: number, lat: number, lon: number) => {
-      const spot = c.spots[spotIdx];
+     return;  const spot = c.spots[spotIdx];
       const row = bundle?.rows[spotIdx * 8];
       const score = row?.fishingScore ?? 50;
       const isNile = !c.isMarine;
