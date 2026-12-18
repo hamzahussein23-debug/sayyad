@@ -341,7 +341,7 @@ function saveSpot() {
             المحيطات
           </button>
         </div>
-<div className="absolute top-14 right-3 z-[1000] flex gap-1">
+<div className="bottom-3 inset-x-0 justify-center z-[1000] flex gap-1">
   <button onClick={() => setMode('net')}
     className={`text-xs font-bold px-3 py-1.5 rounded-full ${mode === 'net' ? 'bg-[#00e676] text-[#08201a]' : 'bg-[#0d2229]/85 text-white'}`}>
     🕸️ شبك
@@ -387,7 +387,7 @@ function saveSpot() {
   );
 })()}
         {/* legend */}
-        <div className="absolute bottom-3 right-3 z-[500] bg-[#0d2229]/90 backdrop-blur border border-[#1d3a45] rounded-xl px-3 py-2 text-[10px] font-bold text-[#cfe6e9] flex items-center gap-2">
+        <div className="hidden absolute bottom-3 right-3 z-[500] bg-[#0d2229]/90 backdrop-blur border border-[#1d3a45] rounded-xl px-3 py-2 text-[10px] font-bold text-[#cfe6e9] flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#00e676]" /> ممتاز
           <span className="w-2 h-2 rounded-full bg-lime-400" /> جيد
           <span className="w-2 h-2 rounded-full bg-amber-400" /> متوسط
