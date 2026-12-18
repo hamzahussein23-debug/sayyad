@@ -82,7 +82,79 @@ export default function MapView({ city, onCityChange, forecasts }: Props) {
   const [showOcean, setShowOcean] = useState(false);
   const overlayRef = useRef<L.TileLayer | null>(null);
   const activeCityRef = useRef<CityId>(city);
+const [mode, setMode] = useState<'net' | 'rod'>('net');
+const [spots, setSpots] = useState<any[]>(() => {
+  try { return JSON.parse(localStorage.getItem('sayyad-my-spots') || '[]'); }
+  catch { return []; }
+});
+const [tapped, setTapped] = useState<any>(null);
+const myLayerRef = useRef<L.LayerGroup | null>(null);
+const clickReadyRef = useRef(false);
 
+async function tapInfo(lat: number, lng: number) {
+  setTapped({ lat, lng, depth: '...' });
+  try {
+    const r = await fetch(`https://api.opentopodata.org/v1/gebco2020?locations=${lat},${lng}`);
+    const d = await r.json();
+    const e = d?.results?.[0]?.elevation;
+    setTapped({ lat, lng, depth: typeof e === 'number' ? e : null });
+  } catch { setTapped({ lat, lng, depth: null }); }
+}
+
+useEffect(() => {
+  localStorage.setItem('sayyad-my-spots', JSON.stringify(spots));
+}, [spots]);
+
+useEffect(() => {
+  const t = setInterval(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!myLayerRef.current) myLayerRef.current = L.layerGroup().addTo(map);
+    myLayerRef.current.clearLayers();
+    spots.forEach((s: any) => {
+      L.marker([s.lat, s.lng], {
+        icon: L.divIcon({
+          className: '',
+          html: `<div style="font-size:22px">${s.type === 'net' ? '🕸️' : '🎣'}</div>`,
+          iconSize: [26, 26], iconAnchor: [13, 13],
+        }),
+      }).addTo(myLayerRef.current!)
+        .bindPopup(`${s.name} - ${s.type === 'net' ? 'شبك' : 'سنارة'}`);
+    });
+    clearInterval(t);
+  }, 300);
+  return () => clearInterval(t);
+}, [spots]);
+
+useEffect(() => {
+  const t = setInterval(() => {
+    const map = mapRef.current;
+    if (!map || clickReadyRef.current) return;
+    clickReadyRef.current = true;
+    map.on('click', (e: any) => tapInfo(e.latlng.lat, e.latlng.lng));
+    clearInterval(t);
+  }, 300);
+  return () => clearInterval(t);
+}, []);
+
+function locateMe() {
+  const map = mapRef.current;
+  if (!map || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition((p) => {
+    const { latitude, longitude } = p.coords;
+    map.flyTo([latitude, longitude], 13);
+    L.circleMarker([latitude, longitude], { radius: 8, color: '#00e676' })
+      .addTo(map).bindPopup('موقعي').openPopup();
+    tapInfo(latitude, longitude);
+  });
+}
+
+function saveSpot() {
+  if (!tapped) return;
+  const name = prompt('اسم النقطة', mode === 'net' ? 'نقطة شبك' : 'نقطة سنارة');
+  if (!name) return;
+  setSpots((s: any[]) => [...s, { id: Date.now(), name, type: mode, lat: tapped.lat, lng: tapped.lng }]);
+}
   // init map once
   useEffect(() => {
     if (mapRef.current || !containerRef.current) return;
@@ -269,7 +341,51 @@ export default function MapView({ city, onCityChange, forecasts }: Props) {
             المحيطات
           </button>
         </div>
+<div className="absolute top-14 right-3 z-[1000] flex gap-1">
+  <button onClick={() => setMode('net')}
+    className={`text-xs font-bold px-3 py-1.5 rounded-full ${mode === 'net' ? 'bg-[#00e676] text-[#08201a]' : 'bg-[#0d2229]/85 text-white'}`}>
+    🕸️ شبك
+  </button>
+  <button onClick={() => setMode('rod')}
+    className={`text-xs font-bold px-3 py-1.5 rounded-full ${mode === 'rod' ? 'bg-[#00e676] text-[#08201a]' : 'bg-[#0d2229]/85 text-white'}`}>
+    🎣 سنارة
+  </button>
+  <button onClick={locateMe}
+    className="text-xs font-bold px-3 py-1.5 rounded-full bg-[#0d2229]/85 text-white">
+    📍 موقعي
+  </button>
+</div>
 
+{tapped && (() => {
+  const c: any = CITIES.find((x: any) => x.id === city);
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (tapped.lat - c.lat) * rad, dLng = (tapped.lng - c.lon) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(c.lat * rad) * Math.cos(tapped.lat * rad) * Math.sin(dLng / 2) ** 2;
+  const dist = 2 * R * Math.asin(Math.sqrt(a));
+  const y = Math.sin(dLng) * Math.cos(tapped.lat * rad);
+  const x = Math.cos(c.lat * rad) * Math.sin(tapped.lat * rad) - Math.sin(c.lat * rad) * Math.cos(tapped.lat * rad) * Math.cos(dLng);
+  const bearing = Math.round((Math.atan2(y, x) / rad + 360) % 360);
+  return (
+    <div className="absolute bottom-14 inset-x-3 z-[1000] bg-[#0d2229]/95 text-white rounded-xl p-3 text-sm">
+      <div className="flex justify-between">
+        <b>{mode === 'net' ? '🕸️ نقطة شبك' : '🎣 نقطة سنارة'}</b>
+        <button onClick={() => setTapped(null)}>✕</button>
+      </div>
+      <div>الإحداثيات: {tapped.lat.toFixed(5)} , {tapped.lng.toFixed(5)}</div>
+      <div>البعد من {c.name}: {dist.toFixed(1)} كم، الاتجاه {bearing}°</div>
+      <div>
+        {tapped.depth === '...' ? 'العمق: ...'
+          : tapped.depth === null ? 'العمق: تعذر جلبه'
+          : tapped.depth < 0 ? `عمق الموية: ${Math.abs(Math.round(tapped.depth))} م`
+          : `ارتفاع الأرض: ${Math.round(tapped.depth)} م`}
+      </div>
+      <button onClick={saveSpot}
+        className="mt-2 w-full bg-[#00e676] text-[#08201a] font-bold rounded-full py-1.5">
+        حفظ كنقطتي
+      </button>
+    </div>
+  );
+})()}
         {/* legend */}
         <div className="absolute bottom-3 right-3 z-[500] bg-[#0d2229]/90 backdrop-blur border border-[#1d3a45] rounded-xl px-3 py-2 text-[10px] font-bold text-[#cfe6e9] flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#00e676]" /> ممتاز
