@@ -70,7 +70,7 @@ export default function FishersChat({ city }: Props) {
       </div>
 
       <div
-        className="h-[180px] overflow-y-auto bg-[#0d2229] border border-[#1d3a45] rounded-xl px-3 py-2 space-y-1.5 mb-2"
+        className="h-[72px] overflow-y-auto bg-[#0d2229] border border-[#1d3a45] rounded-xl px-3 py-2 space-y-1.5 mb-2"
         aria-live="polite"
       >
         {messages.length === 0 && (
