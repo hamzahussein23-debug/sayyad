@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Sunrise, Sunset, ArrowDown, Cloud, CloudSun, Moon, Sun, Fish } from 'lucide-react';
-import { CITIES } from '@/lib/cities';
+
 import type { CityId } from '@/lib/cities';
 import type { CityForecasts } from '@/hooks/useWeather';
 import type { ForecastRow } from '@/lib/weather';
@@ -20,10 +20,10 @@ const COL_W = 54;
 const LABEL_W = 96;type TideExtreme = { time: string; height: number; type: 'high' | 'low' };
 
 function isMarineCity(city: CityId): boolean {
-  const c: any = CITIES as any;
-  const entry = Array.isArray(c)
-    ? c.find((x: any) => x?.id === city)
-    : c?.[city];
+  
+  
+
+
   
   const id = String(city).toLowerCase();
   return id.includes('port') || id.includes('sudan') || id.includes('bahr');
@@ -59,8 +59,8 @@ function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; se
 
   if (!marine) return null;
 
-  const byHour = new Map<string, TideExtreme>();
-  for (const e of extremes ?? []) byHour.set(e.time.slice(0, 13), e);
+  
+  
 
   return (
     <HRow
@@ -135,7 +135,7 @@ function HRow({
   render: (r: ForecastRow, i: number) => React.ReactNode;
 }) {
   return (
-    <div className="flex w-max"style={{ height: 38 }}>
+    <div className="flex"style={{ height: 38 }}>
       <div
         className="sticky right-0 z-10 shrink-0 flex items-center justify-center text-[10px] font-bold text-[#9fc3c9] bg-[#0d2229] border-l border-[#1d3a45]"
         style={{ width: LABEL_W, height: 38 }}
