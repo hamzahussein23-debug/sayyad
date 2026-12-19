@@ -26,7 +26,7 @@ function isMarineCity(city: CityId): boolean {
 
   
   const id = String(city).toLowerCase();
-  return id.includes('port') || id.includes('sudan') || id.includes('bahr');
+return (CITIES.find((c) => c.id === city)?.isMarine ?? false) || id.includes('port') || id.includes('بورت');
 }
 
 function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; selIdx: number }) {
