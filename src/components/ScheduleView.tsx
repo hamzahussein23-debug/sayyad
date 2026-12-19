@@ -193,7 +193,7 @@ export default function ScheduleView({
 
   // flatten all days into one continuous horizontal timeline
   const allCols = days.flat();
-  const selIdx = selectedTime != null ? allCols.findIndex((r) => r.time === allCols.reduce((best, r, i) => Math.abs(r.time - Date.now()) < Math.abs(allCols[best].time - Date.now()) ? i : best, 0);
+  const selIdx = allCols.reduce((best, r, i) => Math.abs(r.time - Date.now()) < Math.abs(allCols[best].time - Date.now()) ? i : best, 0);
   const sun = bundle.sun;
 
   // day boundary indices within the flat array (for the day header segments)
