@@ -24,7 +24,7 @@ function isMarineCity(city: CityId): boolean {
   const entry = Array.isArray(c)
     ? c.find((x: any) => x?.id === city)
     : c?.[city];
-  if (entry && typeof entry.marine === 'boolean') return entry.marine;
+  
   const id = String(city).toLowerCase();
   return id.includes('port') || id.includes('sudan') || id.includes('bahr');
 }
@@ -76,7 +76,7 @@ function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; se
         if (!e) return null;
         return (
           <span className="text-[10px] font-bold whitespace-nowrap">
-            {e.type === 'high' ? 'مد' : 'جزر'} {e.height.toFixed(2)} {hourLabel12(new Date(e.time).getHours())}
+            {e.type === 'low' ? 'مد' : 'جزر'} {e.height.toFixed(2)} {hourLabel12(new Date(e.time).getHours())}
           </span>
         );
       }}
@@ -135,7 +135,7 @@ function HRow({
   render: (r: ForecastRow, i: number) => React.ReactNode;
 }) {
   return (
-    <div className="flex" style={{ height: 38 }}>
+    <div className="flex w-max"style={{ height: 38 }}>
       <div
         className="sticky right-0 z-10 shrink-0 flex items-center justify-center text-[10px] font-bold text-[#9fc3c9] bg-[#0d2229] border-l border-[#1d3a45]"
         style={{ width: LABEL_W, height: 38 }}
