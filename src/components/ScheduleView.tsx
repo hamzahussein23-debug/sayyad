@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Sunrise, Sunset, ArrowDown, Cloud, CloudSun, Moon, Sun, Fish } from 'lucide-react';
-
+import { CITIES } from '@/lib/cities';
 import type { CityId } from '@/lib/cities';
 import type { CityForecasts } from '@/hooks/useWeather';
 import type { ForecastRow } from '@/lib/weather';
