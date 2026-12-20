@@ -490,7 +490,20 @@ export default function ScheduleView({
               </span>
             )}
           /> {/* tide row: Port Sudan only */}
-<TideRow city={city} rows={allCols} selIdx={selIdx} />
+{city === 'portsudan' ? (
+  <TideRow city={city} rows={allCols} selIdx={selIdx} />
+) : (
+  <HRow
+    label="التصريف م³/ث"
+    rows={allCols}
+    selIdx={selIdx}
+    render={(r) => (
+      <span className="text-[10px] font-bold text-[#7dd3fc]">
+        {r.riverDischarge != null ? `${Math.round(r.riverDischarge)}` : '—'}
+      </span>
+    )}
+  />
+)}
         </div>
       </div>
 
