@@ -283,7 +283,7 @@ export default function ScheduleView({
       </div>
 
       {/* horizontal timeline table: single scroll container, everything in rows */}
-      <div dir="rtl" className="flex-1 overflow-x-auto overflow-y-hidden mt-2 bg-[#0d2229]">
+      <div dir="rtl" className="flex-1 overflow-x-auto overflow-y-auto mt-2 bg-[#0d2229]">
         <div style={{ width: LABEL_W + allCols.length * COL_W, minWidth: '100%' }}>
           {/* day title segments */}
           <div className="flex" style={{ height: 26 }}>
@@ -494,10 +494,10 @@ export default function ScheduleView({
         </div>
       </div>
 
-      <div className="px-3 py-1.5 text-center text-[10px] text-[#5f8a92]">
-        المصدر: النموذج الأوروبي + الأمريكي - مثل ويندي
-        {!active.isMarine && ' · التدفق النهري تقدير نمذجي وليس قراءة عدّاد رسمي'}
-      </div>
+    
+  
+    
+      
     </div>
   );
 }
