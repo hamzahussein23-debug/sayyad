@@ -77,7 +77,7 @@ function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; se
         return (
           <span className="text-[10px] font-bold whitespace-nowrap">
     {e.type === 'low' ? 'جزر' : 'مد'} {e.height.toFixed(2)} {hourLabel12((new Date(e.time).getHours() + 22) % 24)
-          </span>
+         } </span>
         );
       }}
     />
