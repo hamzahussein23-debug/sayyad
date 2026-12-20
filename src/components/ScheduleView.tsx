@@ -35,7 +35,7 @@ function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; se
   const marine = isMarineCity(city);
 
   useEffect(() => {
-    if (!marine) return;
+    
     let alive = true;
     setExtremes(null);
     setFailed(false);
@@ -57,7 +57,7 @@ function TideRow({ city, rows, selIdx }: { city: CityId; rows: ForecastRow[]; se
     };
   }, [marine]);
 
-  if (!marine) return null;
+  
 
   
   
