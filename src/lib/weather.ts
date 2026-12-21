@@ -9,7 +9,7 @@ export interface ForecastRow {
   windDir: number;
   pressure: number; // hPa (MSL)
   precipitation: number;
-  precipInches: number;
+  precipInches: number;precipProb?: number;
   cloud: number;
   evapotranspiration: number;
   waveHeight: number | null; // m
@@ -36,7 +36,7 @@ export interface WeatherBundle {
 
 const MODEL_VARS =
   'temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m,' +
-  'surface_pressure,precipitation,cloud_cover,evapotranspiration';
+  'surface_pressure,precipitation,precipitation_probability,cloud_cover,evapotranspiration';
 const MODELS = 'ecmwf_ifs,gfs_global,icon_global';
 
 async function fetchWithTimeout(url: string, ms = 8000): Promise<Response> {
@@ -91,7 +91,7 @@ interface ModelHourly {
   wind_gusts_10m?: number[];
   wind_direction_10m?: number[];
   surface_pressure?: number[];
-  precipitation?: number[];
+  precipitation?: number[];precipitation_probability?: number[];
   cloud_cover?: number[];
   evapotranspiration?: number[];
 }
@@ -223,7 +223,7 @@ export async function fetchForecast(city: City): Promise<WeatherBundle> {
       pressure: per('surface_pressure'),
       precipitation: precip,
       precipInches: precip / 25.4,
-      cloud: per('cloud_cover'),
+     precipProb: per('precipitation_probability'), cloud: per('cloud_cover'),
       evapotranspiration: per('evapotranspiration'),
       waveHeight: marine ? (num(marine.wave_height?.[i]) || null) : null,
       wavePeriod: marine ? (num(marine.wave_period?.[i]) || null) : null,
