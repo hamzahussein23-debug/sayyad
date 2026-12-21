@@ -401,7 +401,7 @@ export default function ScheduleView({
             render={(r) => (
               <div className="flex flex-col items-center">
                 <div className="w-6 h-px bg-[#5f8a92] mb-0.5" />
-                <span className="text-[9px] font-bold text-[#9fc3c9]">{Math.round(r.cloud)}%</span>
+                <span className="text-[9px] font-bold text-[#9fc3c9]">{Math.round(r.precipProb ?? 0)}%
               </div>
             )}
           />
