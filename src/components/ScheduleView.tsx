@@ -480,7 +480,7 @@ export default function ScheduleView({
 
 
           {/* row 12: water temp */}
-          <HRow
+         {city === 'portsudan' && ( <HRow
             label="حرارة الموية °م"
             rows={allCols}
             selIdx={selIdx}
@@ -489,7 +489,7 @@ export default function ScheduleView({
                 {r.seaSurfaceTemp != null ? `${Math.round(r.seaSurfaceTemp)}°` : '—'}
               </span>
             )}
-          /> {/* tide row: Port Sudan only */}
+         />)} {/* tide row : Port Sudan only */}
 {city === 'portsudan' ? (
   <TideRow city={city} rows={allCols} selIdx={selIdx} />
 ) : (
