@@ -136,10 +136,10 @@ async function fetchFlood(
   city: City
 ): Promise<{ time: string[]; river_discharge: number[] } | null> {
   try {
-  const floodLat = city.id === 'khartoum' ? 15.75 : city.id === 'kosti' ? 13.3 : city.lat;
-    const floodLon = city.id === 'khartoum' ? 32.57 : city.id === 'kosti' ? 32.75 : city.lon;const url =
+  const floodLat = city.id === 'khartoum' ? 15.45 : city.id === 'kosti' ? 13.17 : city.lat;
+    const floodLon = city.id === 'khartoum' ? 32.45 : city.id === 'kosti' ? 32.62 : city.lon;const url =
       `https://flood-api.open-meteo.com/v1/flood?latitude=${floodLat}&longitude=${floodLon}` +
-      `&daily=river_discharge&past_days=1&forecast_days=5&cell_selection=nearest`;
+      `&daily=river_discharge&past_days=1&forecast_days=5`;
     const res = await fetchWithTimeout(url);
     if (!res.ok) return null;
     const j = await res.json();
