@@ -330,18 +330,18 @@ export default function ScheduleView({
               const di = dayStarts.findIndex((s, j) => i >= s && i < dayStarts[j + 1]);
               const sr = sun?.sunrise?.[di >= 0 ? di : 0];
               const ss = sun?.sunset?.[di >= 0 ? di : 0];
-              const srH = sr ? parseInt(sr.slice(0, 2), 10) : -1;
-              const ssH = ss ? parseInt(ss.slice(0, 2), 10) : -1;
+              const srH = sr ? parseInt(sr.slice(11, 13), 10) : -1;
+              const ssH = ss ? parseInt(ss.slice(11, 13), 10) : -1;
               if (h === srH)
                 return (
                   <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#fbbf24]">
-                    <Sunrise size={12} /> {sr?.slice(0, 5)}
+                    <Sunrise size={12} /> {sr?.slice(11, 16)}
                   </span>
                 );
               if (h === ssH)
                 return (
                   <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#fb923c]">
-                    <Sunset size={12} /> {ss?.slice(0, 5)}
+                    <Sunset size={12} /> {ss?.slice(11, 16)}
                   </span>
                 );
               return null;
