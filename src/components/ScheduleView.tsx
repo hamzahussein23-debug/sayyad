@@ -226,7 +226,7 @@ export default function ScheduleView({
       </div>
 
       {/* model mode buttons */}
-      <div className="px-3 pt-2 flex items-center gap-2">
+      <div className="px-3 pt-2 hidden items-center gap-2">
         <button
           onClick={() => setMode('basic')}
           className={`rounded-lg px-3.5 py-1 text-xs font-black transition-colors ${
