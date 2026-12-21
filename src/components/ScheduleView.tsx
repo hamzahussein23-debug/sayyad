@@ -332,13 +332,13 @@ export default function ScheduleView({
               const ss = sun?.sunset?.[di >= 0 ? di : 0];
               const srH = sr ? parseInt(sr.slice(11, 13), 10) : -1;
               const ssH = ss ? parseInt(ss.slice(11, 13), 10) : -1;
-              if (h === srH)
+              if (h === Math.round((srH - 2) / 3) * 3 + 2)
                 return (
                   <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#fbbf24]">
                     <Sunrise size={12} /> {sr?.slice(11, 16)}
                   </span>
                 );
-              if (h === ssH)
+              if (h === Math.round((ssH - 2) / 3) * 3 + 2)
                 return (
                   <span className="flex items-center gap-0.5 text-[9px] font-bold text-[#fb923c]">
                     <Sunset size={12} /> {ss?.slice(11, 16)}
